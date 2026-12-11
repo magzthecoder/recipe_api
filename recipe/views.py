@@ -3,7 +3,6 @@ from .models import Recipe
 from rest_framework.response import Response
 from recipe.serializers import RecipeSerializer
 from django.shortcuts import get_object_or_404
-from django.contrib.auth.models import User
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.pagination import PageNumberPagination
 from django.db.models import Q
@@ -64,9 +63,8 @@ def update_recipe(request,id):#update one recipe
         return Response(serializer.data,status=200)
 
 @api_view(['GET','DELETE'])
-@permission_classes([IsAuthenticated])
 def delete_recipe(request,id): #delete recipe
-    recipe = get_object_or_404(Recipe,id=id,user=request.user)
+    recipe = get_object_or_404(Recipe,id=id)
     if request.method == 'GET':
         serializer = RecipeSerializer(recipe)
         return Response(serializer.data, status=200)
